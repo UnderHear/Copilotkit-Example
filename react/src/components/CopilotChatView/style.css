@@ -1,0 +1,32 @@
+.assistant-view {
+  display: grid;
+  position: relative;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.assistant-view > header,
+.assistant-view > footer {
+  padding: 16px;
+}
+
+.assistant-scroll-view {
+  position: relative;
+}
+
+.assistant-scroll-button {
+  border: 1px solid #525252;
+  background: #242424;
+}
+
+.assistant-scroll-button:hover {
+  background: #303030;
+}
+
+.assistant-messages,
+.assistant-message,
+.assistant-input {
+  --background: #1a1a1a;
+}

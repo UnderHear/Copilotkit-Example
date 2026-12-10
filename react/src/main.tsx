@@ -1,12 +1,13 @@
 import { CopilotChat, CopilotKitProvider } from "@copilotkit/react-core";
 import { createRoot } from "react-dom/client";
+import { ChatView } from "./components/CopilotChatView";
 
 createRoot(document.getElementById("root")!).render(
   <CopilotKitProvider runtimeUrl="http://127.0.0.1:8200/api/copilotkit">
     <div className="page">
       <main className="left-panel">工作区</main>
-      <aside className="right-panel">
-        <CopilotChat />
+      <aside className="right-panel dark">
+        <CopilotChat chatView={ChatView} />
       </aside>
     </div>
   </CopilotKitProvider>,
