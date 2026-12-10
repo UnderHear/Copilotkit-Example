@@ -1,0 +1,24 @@
+.page {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(420px);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100dvh;
+  padding: 16px;
+  gap: 4px;
+  background: #121212;
+}
+
+.left-panel {
+  padding: 16px;
+  border-radius: 16px;
+  background: #1a1a1a;
+  border: 1px solid #262626;
+  color: #fff;
+}
+
+.right-panel {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #262626;
+}
