@@ -6,6 +6,7 @@ import {
   type CopilotChatMessageViewProps,
   type CopilotChatViewProps,
 } from "@copilotkit/react-core";
+import { useHistoryScroll } from "./useHistoryScroll";
 
 function AssistantMessages(props: CopilotChatMessageViewProps) {
   return (
@@ -35,20 +36,20 @@ function AssistantInput(props: CopilotChatInputProps) {
 }
 
 export function ChatView(props: CopilotChatViewProps) {
+  const scrollProps = useHistoryScroll(props);
+
   return (
-    <div className="assistant-view">
-      <header className="assistant-header">我的助手</header>
-      <CopilotChatView
-        {...props}
-        className={["assistant-chat-layout", props.className].filter(Boolean).join(" ")}
-        messageView={AssistantMessages}
-        scrollView={{
-          className: "assistant-scroll-view",
-          scrollToBottomButton: "assistant-scroll-button",
-        }}
-        input={AssistantInput}
-        welcomeScreen={false}
-      />
-    </div>
+    <CopilotChatView
+      {...props}
+      {...scrollProps}
+      className="assistant-chat-layout"
+      messageView={AssistantMessages}
+      scrollView={{
+        className: "assistant-scroll-view",
+        scrollToBottomButton: "assistant-scroll-button",
+      }}
+      input={AssistantInput}
+      welcomeScreen={false}
+    />
   );
 }
