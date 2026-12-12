@@ -7,7 +7,7 @@ createRoot(document.getElementById("root")!).render(
     <div className="page">
       <main className="left-panel">工作区</main>
       <aside className="right-panel dark">
-        <CopilotChat chatView={ChatView} />
+        <CopilotChat chatView={ChatView} attachments={{ enabled: true }} />
       </aside>
     </div>
   </CopilotKitProvider>,
