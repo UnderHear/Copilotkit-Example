@@ -1,14 +1,12 @@
 .assistant-view {
   display: grid;
   position: relative;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
-  background: #1a1a1a;
   color: #fff;
 }
 
-.assistant-view > header,
-.assistant-view > footer {
+.assistant-header {
   padding: 16px;
 }
 
@@ -25,8 +23,37 @@
   background: #303030;
 }
 
+.assistant-view,
+.assistant-chat-layout,
 .assistant-messages,
 .assistant-message,
 .assistant-input {
-  --background: #1a1a1a;
+  background: #1a1a1a;
+}
+
+/* Composer slots: keep the SDK's native layout and behavior. */
+.assistant-textarea {
+  color: #f5f5f5;
+}
+
+.assistant-textarea::placeholder {
+  color: #a3a3a3;
+}
+
+.assistant-add-button {
+  color: #d4d4d4;
+}
+
+.assistant-add-button:not(:disabled):hover {
+  background-color: #343434;
+  color: #fff;
+}
+
+.assistant-send-button:not(:disabled) {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.assistant-send-button:not(:disabled):hover {
+  background-color: #e4e4e7;
 }
