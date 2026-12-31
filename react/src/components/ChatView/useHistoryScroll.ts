@@ -23,6 +23,19 @@ export function useHistoryScroll({
       scroller.scrollTop = scroller.scrollHeight;
     };
     alignToBottom();
+
+    // A smaller window or a taller composer can shrink the scroll area
+    // without changing the messages. Preserve the bottom only for readers there.
+    let previousHeight = scroller.clientHeight;
+    const viewportObserver = new ResizeObserver(() => {
+      const height = scroller.clientHeight;
+      const wasAtBottom =
+        scroller.scrollHeight - scroller.scrollTop <= previousHeight + 2;
+      if (height < previousHeight && wasAtBottom) alignToBottom();
+      previousHeight = height;
+    });
+    viewportObserver.observe(scroller);
+
     let frame = 0;
     const observer = new ResizeObserver(() => {
       alignToBottom();
@@ -37,6 +50,7 @@ export function useHistoryScroll({
     observer.observe(content);
     return () => {
       cancelAnimationFrame(frame);
+      viewportObserver.disconnect();
       observer.disconnect();
     };
   }, [hasMessages, isConnecting]);
