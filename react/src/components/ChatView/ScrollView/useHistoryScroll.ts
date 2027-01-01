@@ -24,7 +24,7 @@ export function useHistoryScroll({
     };
     alignToBottom();
 
-    // A smaller window or a taller composer can shrink the scroll area
+    // A smaller window or a taller input can shrink the scroll area
     // without changing the messages. Preserve the bottom only for readers there.
     let previousHeight = scroller.clientHeight;
     const viewportObserver = new ResizeObserver(() => {

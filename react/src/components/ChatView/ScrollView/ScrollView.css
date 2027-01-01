@@ -1,0 +1,35 @@
+.assistant-scroll-view-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.assistant-scroll-view {
+  position: relative;
+}
+
+.assistant-scroll-feather {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#1a1a1a, transparent 16px calc(100% - 16px), #1a1a1a);
+}
+
+.assistant-message-view,
+.assistant-message-view__user-message,
+.assistant-message-view__assistant-message {
+  background: #1a1a1a;
+}
+
+.assistant-suggestion-view {
+  margin: 16px;
+}
+
+.assistant-scroll-to-bottom-button {
+  border: 1px solid #525252;
+  background: #242424;
+}
+
+.assistant-scroll-to-bottom-button:hover {
+  background: #303030;
+}

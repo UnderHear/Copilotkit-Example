@@ -2,8 +2,9 @@ import { createServer } from "node:http";
 import { BuiltInAgent } from "@copilotkit/runtime/agent";
 import { CopilotKitRuntime } from "@copilotkit/runtime";
 import { createCopilotKitNodeListener } from "@copilotkit/runtime/node";
-import { openaiText } from "@tanstack/ai-openai";
 import { SqliteAgentRunner } from "@copilotkit/sqlite-runner";
+import { generateTranscription } from "@tanstack/ai";
+import { openaiText, openaiTranscription } from "@tanstack/ai-openai";
 
 const runtime = new CopilotKitRuntime({
   runner: new SqliteAgentRunner({
@@ -14,6 +15,17 @@ const runtime = new CopilotKitRuntime({
       model: openaiText("gpt-6-luna"),
       prompt: "You are a helpful assistant.",
     }),
+  },
+  transcriptionService: {
+    async transcribeFile({ audioFile }) {
+      const result = await generateTranscription({
+        adapter: openaiTranscription("gpt-transcribe"),
+        audio: audioFile,
+        threadId: "default",
+      });
+
+      return result.text;
+    },
   },
 });
 

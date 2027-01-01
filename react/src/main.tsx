@@ -1,6 +1,6 @@
 import { CopilotChat, CopilotKitProvider } from "@copilotkit/react-core";
 import { createRoot } from "react-dom/client";
-import { ChatView } from "./components/ChatView";
+import { ChatView } from "./components/ChatView/ChatView";
 
 createRoot(document.getElementById("root")!).render(
   <CopilotKitProvider runtimeUrl="http://127.0.0.1:8200/api/copilotkit">
