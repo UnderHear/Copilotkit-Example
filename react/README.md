@@ -22,7 +22,10 @@ src/
         │   └── useHistoryScroll.ts  加载历史消息时定位到底部
         └── Input/
             ├── Input.tsx            组合原生插槽，切换文本、录音和转写状态
-            └── Input.css            输入区布局、背景和圆角
+            ├── Input.css            输入区布局、背景和圆角
+            └── Toolbar/
+                ├── Toolbar.tsx      组合附件、语音和发送按钮
+                └── Toolbar.css      工具栏左右分组和按钮间距
 ```
 
 ## 聊天组件层级
@@ -47,11 +50,12 @@ CopilotChat
     ├── Input → CopilotChatInput
     │   ├── textArea
     │   ├── audioRecorder
-    │   ├── addMenuButton
-    │   ├── startTranscribeButton
-    │   ├── sendButton
-    │   ├── cancelTranscribeButton
-    │   └── finishTranscribeButton
+    │   └── Toolbar
+    │       ├── addMenuButton
+    │       ├── startTranscribeButton
+    │       ├── sendButton
+    │       ├── cancelTranscribeButton
+    │       └── finishTranscribeButton
     └── DropOverlay
 ```
 
@@ -66,7 +70,9 @@ CopilotChat
 
 | 想调整的部分 | 修改位置 |
 | --- | --- |
-| 背景、圆角、内边距和按钮排列 | [Input.css](./src/components/ChatView/Input/Input.css) 中的 `.assistant-input-pill` 和 `.assistant-input-toolbar` |
-| 占位文字、按钮和录音状态下的布局 | [Input.tsx](./src/components/ChatView/Input/Input.tsx) |
+| 背景、圆角和内边距 | [Input.css](./src/components/ChatView/Input/Input.css) |
+| 占位文字、录音波形和转写状态 | [Input.tsx](./src/components/ChatView/Input/Input.tsx) |
+| 按钮分组和录音时的按钮切换 | [Toolbar.tsx](./src/components/ChatView/Input/Toolbar/Toolbar.tsx) |
+| 工具栏布局和按钮间距 | [Toolbar.css](./src/components/ChatView/Input/Toolbar/Toolbar.css) |
 
-输入框上方的文本区默认显示三行，随内容自动增高，超过五行后内部滚动。下方工具栏最左侧是附件按钮，最右侧是发送或停止按钮。启用语音输入时，麦克风按钮显示在发送按钮左侧。
+输入框上方的文本区默认显示两行，随内容自动增高。下方工具栏最左侧是附件按钮，最右侧是发送或停止按钮。启用语音输入时，麦克风按钮显示在发送按钮左侧。

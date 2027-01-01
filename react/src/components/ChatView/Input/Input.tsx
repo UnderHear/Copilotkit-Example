@@ -2,6 +2,7 @@ import {
   CopilotChatInput,
   type CopilotChatViewProps,
 } from "@copilotkit/react-core";
+import { Toolbar } from "./Toolbar/Toolbar";
 import "./Input.css";
 
 type InputProps = Pick<
@@ -68,22 +69,7 @@ export function Input(props: InputProps) {
                 slots.textArea
               )}
             </div>
-            <div className="assistant-input-toolbar">
-              {slots.addMenuButton}
-              <div className="assistant-input-actions">
-                {slots.mode === "transcribe" ? (
-                  <>
-                    {slots.onCancelTranscribe && slots.cancelTranscribeButton}
-                    {slots.onFinishTranscribe && slots.finishTranscribeButton}
-                  </>
-                ) : (
-                  <>
-                    {slots.onStartTranscribe && slots.startTranscribeButton}
-                    {slots.sendButton}
-                  </>
-                )}
-              </div>
-            </div>
+            <Toolbar {...slots} />
           </div>
         </div>
       )}
