@@ -5,6 +5,7 @@ import { createCopilotKitNodeListener } from "@copilotkit/runtime/node";
 import { SqliteAgentRunner } from "@copilotkit/sqlite-runner";
 import { generateTranscription } from "@tanstack/ai";
 import { openaiText, openaiTranscription } from "@tanstack/ai-openai";
+import type { OpenAIChatModel } from "@tanstack/ai-openai";
 
 const runtime = new CopilotKitRuntime({
   runner: new SqliteAgentRunner({
@@ -12,7 +13,7 @@ const runtime = new CopilotKitRuntime({
   }),
   agents: {
     default: new BuiltInAgent({
-      model: openaiText("gpt-6-luna"),
+      model: openaiText("doubao-seed-evolving" as OpenAIChatModel),
       prompt: "You are a helpful assistant.",
     }),
   },

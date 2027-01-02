@@ -1,0 +1,43 @@
+.pixel-canvas {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+  height: 100%;
+}
+
+.pixel-toolbar,
+.pixel-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pixel-toolbar span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.pixel-toolbar label {
+  margin-left: auto;
+}
+
+.pixel-toolbar button,
+.pixel-toolbar input {
+  cursor: pointer;
+  border: 1px solid #444;
+  border-radius: 8px;
+  height: 32px;
+  background: #292929;
+  color: inherit;
+  padding-inline: 10px;
+}
+
+.pixel-canvas canvas {
+  place-self: center;
+  width: min(100%, 512px, 100dvh - 128px);
+  height: auto;
+  aspect-ratio: 1;
+  touch-action: none;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
